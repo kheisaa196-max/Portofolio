@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Industrial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#540863',
+                        'secondary': '#92487A',
+                        'accent': '#E49BA6',
+                        'light': '#FFD3D5'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #540863 0%, #92487A 100%);
+        }
+        
+        .mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .metal-shine {
+            background: linear-gradient(135deg, #92487A 0%, #540863 50%, #92487A 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        
+        .warning-stripe {
+            background: repeating-linear-gradient(
+                45deg,
+                #E49BA6,
+                #E49BA6 10px,
+                #540863 10px,
+                #540863 20px
+            );
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            border: 2px solid #92487A;
+            background: rgba(84, 8, 99, 0.5);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #E49BA6;
+            box-shadow: 0 10px 30px rgba(228, 155, 166, 0.3);
+        }
+        
+        .btn-industrial {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-industrial::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-industrial:hover::before {
+            left: 100%;
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: #540863;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #E49BA6, #FFD3D5);
+            transition: width 1s ease;
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(228, 155, 166, 0.3);
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+    <!-- Header/Navigation -->
+    <nav class="metal-shine border-b-2 border-accent sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="warning-stripe w-12 h-12 flex items-center justify-center font-bold text-white">
+                        AR
+                    </div>
+                    <span class="text-xl font-bold mono tracking-wider">ALEX RIVERA</span>
+                </div>
+                <div class="hidden md:flex space-x-8 mono text-sm">
+                    <a href="#home" class="hover:text-accent transition">HOME</a>
+                    <a href="#about" class="hover:text-accent transition">ABOUT</a>
+                    <a href="#projects" class="hover:text-accent transition">PROJECTS</a>
+                    <a href="#skills" class="hover:text-accent transition">SKILLS</a>
+                    <a href="#contact" class="hover:text-accent transition">CONTACT</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="grid-pattern min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-accent opacity-10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-light opacity-5 rounded-full blur-3xl"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl">
+                <div class="inline-block border-l-4 border-accent pl-4 mb-6">
+                    <span class="mono text-sm text-accent">// INDUSTRIAL ENGINEER & DESIGNER</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black mb-6 leading-tight">
+                    CRAFTING<br/>
+                    <span class="text-accent">INNOVATION</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl">
+                    Menghadirkan solusi industrial yang inovatif dengan menggabungkan teknologi modern, desain yang presisi, dan engineering excellence.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="btn-industrial bg-accent text-white px-8 py-4 font-bold mono hover:bg-opacity-90">
+                        VIEW PROJECTS
+                    </a>
+                    <a href="#contact" class="btn-industrial border-2 border-accent text-accent px-8 py-4 font-bold mono hover:bg-accent hover:text-white">
+                        GET IN TOUCH
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-primary bg-opacity-80">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="mono text-accent text-sm">// ABOUT ME</span>
+                    <h2 class="text-5xl font-black mt-4 mb-6">EXPERTISE.<br/>INNOVATION.<br/>EXCELLENCE.</h2>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Sebagai industrial engineer dengan passion di bidang desain dan teknologi, saya fokus menciptakan solusi yang tidak hanya efisien tetapi juga inovatif dan berkelanjutan.
+                    </p>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Dengan pengalaman lebih dari 7 tahun di industri manufaktur, otomasi, dan product design, saya telah membantu berbagai perusahaan mengoptimalkan proses mereka dan menciptakan produk yang unggul.
+                    </p>
+                    <div class="flex items-center space-x-4 mono text-sm">
+                        <div class="border-l-2 border-accent pl-4">
+                            <div class="text-accent font-bold text-2xl">75+</div>
+                            <div class="text-gray-400">Projects</div>
+                        </div>
+                        <div class="border-l-2 border-accent pl-4">
+                            <div class="text-accent font-bold text-2xl">45+</div>
+                            <div class="text-gray-400">Clients</div>
+                        </div>
+                        <div class="border-l-2 border-accent pl-4">
+                            <div class="text-accent font-bold text-2xl">7+</div>
+                            <div class="text-gray-400">Years</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="metal-shine p-8 border-2 border-accent glow-effect">
+                        <div class="warning-stripe h-4 mb-4"></div>
+                        <div class="bg-primary h-64 flex items-center justify-center text-8xl text-accent">
+                            ⚙
+                        </div>
+                        <div class="warning-stripe h-4 mt-4"></div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-accent w-32 h-32 -z-10 opacity-50"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 grid-pattern">
+        <div class="container mx-auto px-6">
+            <span class="mono text-accent text-sm">// FEATURED WORK</span>
+            <h2 class="text-5xl font-black mt-4 mb-12">LATEST PROJECTS</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card metal-shine p-6">
+                    <div class="bg-primary h-48 mb-4 flex items-center justify-center text-6xl border-2 border-secondary">
+                        🏭
+                    </div>
+                    <span class="mono text-accent text-xs">AUTOMATION</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">Smart Factory System</h3>
+                    <p class="text-gray-300 text-sm mb-4">Implementasi sistem otomasi pabrik lengkap dengan IoT monitoring untuk efisiensi 50%.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-3 py-1 text-xs mono">PLC</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">SCADA</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">IoT</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card metal-shine p-6">
+                    <div class="bg-primary h-48 mb-4 flex items-center justify-center text-6xl border-2 border-secondary">
+                        🤖
+                    </div>
+                    <span class="mono text-accent text-xs">ROBOTICS</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">Collaborative Robot</h3>
+                    <p class="text-gray-300 text-sm mb-4">Desain dan pengembangan cobot untuk assembly line dengan safety features advanced.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-3 py-1 text-xs mono">ROS</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">AI/ML</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">CAD</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card metal-shine p-6">
+                    <div class="bg-primary h-48 mb-4 flex items-center justify-center text-6xl border-2 border-secondary">
+                        ⚡
+                    </div>
+                    <span class="mono text-accent text-xs">SUSTAINABILITY</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">Green Energy Solution</h3>
+                    <p class="text-gray-300 text-sm mb-4">Sistem manajemen energi terbarukan dengan prediksi konsumsi menggunakan AI.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-3 py-1 text-xs mono">IoT</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">ML</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">Cloud</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card metal-shine p-6">
+                    <div class="bg-primary h-48 mb-4 flex items-center justify-center text-6xl border-2 border-secondary">
+                        📦
+                    </div>
+                    <span class="mono text-accent text-xs">PRODUCT DESIGN</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">Industrial Equipment</h3>
+                    <p class="text-gray-300 text-sm mb-4">Redesign peralatan industrial untuk ergonomi dan efisiensi operasional lebih baik.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-3 py-1 text-xs mono">CAD</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">CFD</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">FEA</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card metal-shine p-6">
+                    <div class="bg-primary h-48 mb-4 flex items-center justify-center text-6xl border-2 border-secondary">
+                        🔧
+                    </div>
+                    <span class="mono text-accent text-xs">OPTIMIZATION</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">Process Improvement</h3>
+                    <p class="text-gray-300 text-sm mb-4">Analisis dan optimasi proses manufaktur dengan metodologi Lean Six Sigma.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-3 py-1 text-xs mono">Lean</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">Six Sigma</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">Kaizen</span>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card metal-shine p-6">
+                    <div class="bg-primary h-48 mb-4 flex items-center justify-center text-6xl border-2 border-secondary">
+                        📊
+                    </div>
+                    <span class="mono text-accent text-xs">DATA ANALYTICS</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-3">Production Dashboard</h3>
+                    <p class="text-gray-300 text-sm mb-4">Real-time dashboard untuk monitoring KPI produksi dan predictive maintenance.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-3 py-1 text-xs mono">Python</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">BI Tools</span>
+                        <span class="bg-secondary px-3 py-1 text-xs mono">SQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-primary bg-opacity-80">
+        <div class="container mx-auto px-6">
+            <span class="mono text-accent text-sm">// EXPERTISE</span>
+            <h2 class="text-5xl font-black mt-4 mb-12">TECHNICAL SKILLS</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="mono text-sm">Industrial Design & CAD</span>
+                            <span class="mono text-sm text-accent">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="mono text-sm">Process Automation</span>
+                            <span class="mono text-sm text-accent">92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="mono text-sm">Robotics & Control</span>
+                            <span class="mono text-sm text-accent">88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="mono text-sm">Lean Manufacturing</span>
+                            <span class="mono text-sm text-accent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="mono text-sm">Project Management</span>
+                            <span class="mono text-sm text-accent">93%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 93%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="mono text-sm">Quality Control & Testing</span>
+                            <span class="mono text-sm text-accent">91%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 91%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="mono text-sm">Data Analysis & IoT</span>
+                            <span class="mono text-sm text-accent">87%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 87%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="mono text-sm">Simulation & FEA</span>
+                            <span class="mono text-sm text-accent">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools & Technologies -->
+            <div class="mt-12">
+                <h3 class="text-2xl font-bold mb-6 mono">TOOLS & TECHNOLOGIES</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="metal-shine p-4 border border-accent text-center">
+                        <div class="text-3xl mb-2">🔧</div>
+                        <p class="mono text-sm">SolidWorks</p>
+                    </div>
+                    <div class="metal-shine p-4 border border-accent text-center">
+                        <div class="text-3xl mb-2">📐</div>
+                        <p class="mono text-sm">AutoCAD</p>
+                    </div>
+                    <div class="metal-shine p-4 border border-accent text-center">
+                        <div class="text-3xl mb-2">🤖</div>
+                        <p class="mono text-sm">MATLAB</p>
+                    </div>
+                    <div class="metal-shine p-4 border border-accent text-center">
+                        <div class="text-3xl mb-2">📊</div>
+                        <p class="mono text-sm">Minitab</p>
+                    </div>
+                    <div class="metal-shine p-4 border border-accent text-center">
+                        <div class="text-3xl mb-2">⚡</div>
+                        <p class="mono text-sm">ANSYS</p>
+                    </div>
+                    <div class="metal-shine p-4 border border-accent text-center">
+                        <div class="text-3xl mb-2">🔌</div>
+                        <p class="mono text-sm">PLC Programming</p>
+                    </div>
+                    <div class="metal-shine p-4 border border-accent text-center">
+                        <div class="text-3xl mb-2">💻</div>
+                        <p class="mono text-sm">Python</p>
+                    </div>
+                    <div class="metal-shine p-4 border border-accent text-center">
+                        <div class="text-3xl mb-2">☁️</div>
+                        <p class="mono text-sm">Azure IoT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 grid-pattern">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="mono text-accent text-sm">// GET IN TOUCH</span>
+                <h2 class="text-5xl font-black mt-4 mb-6">LET'S COLLABORATE</h2>
+                <p class="text-gray-300 mb-12 text-lg">
+                    Punya proyek menarik? Mari diskusikan bagaimana kita bisa berkolaborasi untuk menciptakan solusi industrial yang innovative.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-12">
+                    <div class="metal-shine p-6 border-2 border-accent glow-effect">
+                        <div class="text-4xl mb-3">📧</div>
+                        <div class="mono text-sm text-gray-400 mb-2">EMAIL</div>
+                        <div class="text-accent">alex@industrial.com</div>
+                    </div>
+                    <div class="metal-shine p-6 border-2 border-accent glow-effect">
+                        <div class="text-4xl mb-3">📱</div>
+                        <div class="mono text-sm text-gray-400 mb-2">PHONE</div>
+                        <div class="text-accent">+62 821 9876 5432</div>
+                    </div>
+                    <div class="metal-shine p-6 border-2 border-accent glow-effect">
+                        <div class="text-4xl mb-3">📍</div>
+                        <div class="mono text-sm text-gray-400 mb-2">LOCATION</div>
+                        <div class="text-accent">Surabaya, Indonesia</div>
+                    </div>
+                </div>
+
+                <a href="mailto:alex@industrial.com" class="btn-industrial inline-block bg-accent text-white px-12 py-4 font-bold mono text-lg hover:bg-opacity-90 glow-effect">
+                    SEND MESSAGE
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="metal-shine border-t-2 border-accent py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mono text-sm text-gray-400 mb-4 md:mb-0">
+                    © 2026 ALEX RIVERA. All rights reserved.
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-accent transition">LinkedIn</a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition">GitHub</a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition">Behance</a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition">Dribbble</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
